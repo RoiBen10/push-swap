@@ -39,7 +39,7 @@ func TestParse(t *testing.T) {
 }
 
 func TestReadInstructions(t *testing.T) {
-	// comme echo qui rajoute une ligne vide a la fin
+	// ligne vide comme avec echo
 	got, err := ReadInstructions(strings.NewReader("rra\npb\nsa\n\n"))
 	if err != nil {
 		t.Fatal(err)
@@ -49,8 +49,8 @@ func TestReadInstructions(t *testing.T) {
 		t.Errorf("on a %v au lieu de %v", got, want)
 	}
 
-	// les instructions bizarres sont gardees telles quelles
-	// checker les refuse apres
+	// les mauvaises instructions passent ici
+	// checker les refuse plus tard
 	got, _ = ReadInstructions(strings.NewReader("sa \nfoo"))
 	if !reflect.DeepEqual(got, []string{"sa ", "foo"}) {
 		t.Errorf("on a %q", got)

@@ -6,14 +6,14 @@ import (
 	"push-swap/internal/stack"
 )
 
-// un etat des piles avec le chemin pour y arriver
+// un etat et le chemin pour y arriver
 type node struct {
 	s    *stack.Stacks
 	path []string
 }
 
-// sortSmall teste toutes les instructions niveau par niveau
-// le premier chemin qui trie est forcement le plus court
+// sortSmall fait un bfs
+// le premier chemin qui trie est le plus court
 func sortSmall(start *stack.Stacks) []string {
 	seen := map[string]bool{key(start): true}
 	queue := []node{{s: start}}
@@ -24,7 +24,7 @@ func sortSmall(start *stack.Stacks) []string {
 
 		for _, op := range stack.Ops {
 			next := cur.s.Clone()
-			// op vient de la liste du sujet donc elle est forcement valide
+			// op est forcement valide ici
 			_ = next.Apply(op)
 
 			k := key(next)
@@ -33,7 +33,7 @@ func sortSmall(start *stack.Stacks) []string {
 			}
 			seen[k] = true
 
-			// on copie le chemin pour pas melanger les branches
+			// copie sinon les branches se melangent
 			path := append(append([]string{}, cur.path...), op)
 			if next.IsSorted() {
 				return path
@@ -44,7 +44,7 @@ func sortSmall(start *stack.Stacks) []string {
 	return nil
 }
 
-// key transforme les piles en texte pour savoir si on a deja vu cet etat
+// key sert a reperer les etats deja vus
 func key(s *stack.Stacks) string {
 	return fmt.Sprint(s.A, s.B)
 }

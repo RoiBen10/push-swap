@@ -2,13 +2,13 @@ package sorter
 
 import "push-swap/internal/stack"
 
-// run garde les piles et toutes les instructions faites
+// run garde les piles et les coups joues
 type run struct {
 	s   *stack.Stacks
 	ops []string
 }
 
-// do fait une instruction plusieurs fois et la note
+// do joue op plusieurs fois et la note
 func (r *run) do(op string, times int) {
 	for i := 0; i < times; i++ {
 		_ = r.s.Apply(op)
@@ -16,17 +16,17 @@ func (r *run) do(op string, times int) {
 	}
 }
 
-// move dit combien de rotations il faut sur chaque pile
+// move compte les rotations a faire
 type move struct {
 	ra, rb, rra, rrb int
 }
 
-// cost compte les coups en sachant que rr et rrr bougent les deux piles
+// cost compte rr et rrr comme un seul coup
 func (m move) cost() int {
 	return max(m.ra, m.rb) + max(m.rra, m.rrb)
 }
 
-// sortBig trie une grande liste en trois etapes
+// sortBig pour plus de 7 nombres
 func sortBig(s *stack.Stacks) []string {
 	r := &run{s: s}
 	r.pushToB()
@@ -39,8 +39,8 @@ func sortBig(s *stack.Stacks) []string {
 	return r.ops
 }
 
-// pushToB envoie tout dans b sauf trois nombres
-// les petits vont en bas de b et les grands restent en haut
+// pushToB vide a sauf 3 nombres
+// les petits vont en bas de b
 func (r *run) pushToB() {
 	half := len(r.s.A) / 2
 	for len(r.s.A) > 3 {
@@ -51,15 +51,15 @@ func (r *run) pushToB() {
 	}
 }
 
-// fixThree range les trois nombres de a en cercle
-// si ils sont pas dans le bon ordre un sa suffit
+// fixThree range les 3 nombres de a
+// un sa suffit toujours
 func (r *run) fixThree() {
 	if !inCircleOrder(r.s.A) {
 		r.do("sa", 1)
 	}
 }
 
-// cheapest cherche le nombre de b qui coute le moins a remettre dans a
+// cheapest trouve le nombre de b le moins cher a placer
 func (r *run) cheapest() move {
 	var best move
 	bestCost := -1
@@ -74,8 +74,7 @@ func (r *run) cheapest() move {
 	return best
 }
 
-// bestMove choisit la facon la moins chere de mettre
-// la case i de b et la case j de a en haut en meme temps
+// bestMove teste les 4 sens de rotation et garde le moins cher
 func bestMove(i, j, lenA, lenB int) move {
 	options := []move{
 		{ra: j, rb: i},
@@ -92,7 +91,7 @@ func bestMove(i, j, lenA, lenB int) move {
 	return best
 }
 
-// apply fait les rotations en mettant rr et rrr quand on peut
+// apply fait les rotations avec rr et rrr si possible
 func (r *run) apply(m move) {
 	both := min(m.ra, m.rb)
 	r.do("rr", both)
@@ -105,7 +104,7 @@ func (r *run) apply(m move) {
 	r.do("rrb", m.rrb-both)
 }
 
-// minToTop tourne a dans le sens le plus court pour mettre le plus petit en haut
+// minToTop remet le minimum en haut par le plus court
 func (r *run) minToTop() {
 	i := minIndex(r.s.A)
 	if i <= len(r.s.A)/2 {
@@ -115,9 +114,9 @@ func (r *run) minToTop() {
 	}
 }
 
-// targetIndex trouve ou poser v dans a
-// on le met au dessus du plus petit nombre plus grand que lui
-// si v est le plus grand on le pose au dessus du minimum
+// targetIndex donne ou poser v dans a
+// au dessus du plus petit nombre plus grand que v
+// sinon au dessus du minimum
 func targetIndex(a []int, v int) int {
 	best := -1
 	for j, x := range a {
@@ -131,7 +130,7 @@ func targetIndex(a []int, v int) int {
 	return best
 }
 
-// minIndex donne la position du plus petit nombre
+// minIndex position du minimum
 func minIndex(a []int) int {
 	idx := 0
 	for i, x := range a {
@@ -142,8 +141,8 @@ func minIndex(a []int) int {
 	return idx
 }
 
-// inCircleOrder dit si la pile est triee quand on la lit en boucle
-// par exemple 2 3 1 est bon car il suffit de tourner
+// inCircleOrder dit si a est triee en boucle
+// 2 3 1 est bon il suffit de tourner
 func inCircleOrder(a []int) bool {
 	drops := 0
 	for i := range a {

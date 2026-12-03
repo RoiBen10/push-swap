@@ -6,10 +6,10 @@ import (
 	"push-swap/internal/stack"
 )
 
-// au dessus de cette taille la recherche complete devient trop lente
+// au dela le bfs est trop lent
 const smallLimit = 7
 
-// Sort renvoie la liste des instructions qui trie les nombres
+// Sort renvoie les instructions pour trier nums
 func Sort(nums []int) []string {
 	s := stack.New(ranks(nums))
 	if s.IsSorted() {
@@ -21,8 +21,8 @@ func Sort(nums []int) []string {
 	return sortBig(s)
 }
 
-// ranks remplace chaque nombre par sa place dans la liste triee
-// par exemple 42 7 100 devient 1 0 2
+// ranks remplace chaque nombre par son rang
+// 42 7 100 devient 1 0 2
 func ranks(nums []int) []int {
 	sorted := append([]int{}, nums...)
 	sort.Ints(sorted)

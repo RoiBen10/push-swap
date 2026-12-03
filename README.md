@@ -1,59 +1,40 @@
 # push-swap
 
-Projet push-swap en Go avec deux programmes
+Trier une liste de nombres avec deux piles et 11 instructions en Go
 
-- `push-swap` donne les instructions pour trier les nombres
+- `push-swap` affiche les instructions qui trient la liste
 - `checker` lit des instructions et dit OK ou KO
 
-## Compiler
+## Lancer
 
 ```console
 make
+./push-swap "2 1 3 6 5 8"
+ARG="4 67 3 87 23"; ./push-swap "$ARG" | ./checker "$ARG"
+make test
 ```
 
-ou sans make
+Sans make
 
 ```console
 go build -o push-swap ./cmd/push-swap
 go build -o checker ./cmd/checker
 ```
 
-## Utiliser
-
-```console
-$ ./push-swap "2 1 3 6 5 8"
-pb
-pb
-ra
-sa
-rrr
-pa
-pa
-$ ARG="4 67 3 87 23"; ./push-swap "$ARG" | ./checker "$ARG"
-OK
-```
-
-## Tests
-
-```console
-make test
-```
-
-## Organisation
+## Le code
 
 ```
-cmd/push-swap    le main de push-swap
-cmd/checker      le main de checker
+cmd/             les deux main
 internal/parser  lecture des arguments et des instructions
-internal/stack   les deux piles et les 11 instructions
-internal/sorter  algo de tri
-internal/checker execute les instructions et verifie le resultat
-internal/display affichage de Error OK KO et des instructions
+internal/stack   les piles et les 11 instructions
+internal/sorter  le tri
+internal/checker verifie le resultat
+internal/display Error OK KO et les instructions
 ```
 
-## Algo
+## Le tri
 
-- 7 nombres ou moins on teste toutes les possibilites avec un parcours en largeur donc on a toujours le minimum
-- au dessus on envoie tout dans b sauf 3 puis on remet chaque nombre dans a en prenant a chaque fois celui qui coute le moins de coups
+- 7 nombres ou moins on teste tout avec un bfs donc on a le minimum
+- au dessus on vide a dans b puis on remet a chaque fois le nombre le moins cher a placer
 
-En moyenne ca fait environ 570 coups pour 100 nombres et 4500 pour 500 nombres
+Environ 570 coups pour 100 nombres et 4500 pour 500

@@ -14,6 +14,6 @@ func main() {
 		display.Error()
 	}
 
-	// sans argument la liste est vide donc on affiche rien
+	// sans argument on affiche rien
 	display.Instructions(sorter.Sort(nums))
 }

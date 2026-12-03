@@ -14,7 +14,7 @@ func main() {
 		display.Error()
 	}
 
-	// pas de nombres donc on quitte sans rien afficher
+	// rien a verifier
 	if len(nums) == 0 {
 		return
 	}

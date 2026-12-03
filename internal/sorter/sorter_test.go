@@ -8,7 +8,7 @@ import (
 	"push-swap/internal/checker"
 )
 
-// verifie que la solution trie vraiment
+// verifie la solution avec checker
 func mustSort(t *testing.T, nums []int) []string {
 	t.Helper()
 	ops := Sort(nums)
@@ -44,7 +44,7 @@ func TestSubjectCases(t *testing.T) {
 	}
 }
 
-// on teste tous les ordres possibles de 1 a 5 nombres
+// tous les ordres de 1 a 5 nombres
 func TestAllSmallLists(t *testing.T) {
 	for n := 1; n <= 5; n++ {
 		nums := make([]int, n)
@@ -67,7 +67,7 @@ func TestRandomFive(t *testing.T) {
 	}
 }
 
-// pour 6 et 7 ca fait trop de cas donc on en prend au hasard
+// 6 et 7 au hasard sinon trop long
 func TestSixAndSeven(t *testing.T) {
 	r := rand.New(rand.NewSource(4))
 	for i := 0; i < 15; i++ {
@@ -96,7 +96,7 @@ func TestMediumLists(t *testing.T) {
 	}
 }
 
-// permute appelle f sur chaque ordre possible
+// permute appelle f sur chaque ordre
 func permute(a []int, k int, f func([]int)) {
 	if k == len(a) {
 		f(a)

@@ -8,14 +8,13 @@ import (
 	"strings"
 )
 
-// les erreurs possibles quand on lit les arguments
+// erreurs de lecture
 var (
 	ErrNotInt    = errors.New("un argument est pas un entier")
 	ErrDuplicate = errors.New("il y a un doublon")
 )
 
-// Parse transforme les arguments en liste de nombres
-// ca marche avec un seul argument ou avec plusieurs
+// Parse transforme les arguments en nombres
 func Parse(args []string) ([]int, error) {
 	words := strings.Fields(strings.Join(args, " "))
 	nums := make([]int, 0, len(words))
@@ -35,14 +34,14 @@ func Parse(args []string) ([]int, error) {
 	return nums, nil
 }
 
-// ReadInstructions lit toutes les instructions une par ligne
+// ReadInstructions lit une instruction par ligne
 func ReadInstructions(r io.Reader) ([]string, error) {
 	var ops []string
 	scanner := bufio.NewScanner(r)
 
 	for scanner.Scan() {
 		line := scanner.Text()
-		// echo rajoute souvent une ligne vide a la fin donc on la saute
+		// on saute les lignes vides
 		if line == "" {
 			continue
 		}

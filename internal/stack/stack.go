@@ -1,20 +1,20 @@
 package stack
 
-// Stacks contient les deux piles a et b
-// la case 0 de chaque slice est le haut de la pile
+// Stacks garde les piles a et b
+// la case 0 est le haut
 type Stacks struct {
 	A []int
 	B []int
 }
 
-// New cree les piles avec les nombres dans a et b vide
+// New met les nombres dans a
 func New(nums []int) *Stacks {
 	a := make([]int, len(nums))
 	copy(a, nums)
 	return &Stacks{A: a, B: []int{}}
 }
 
-// Clone fait une vraie copie des deux piles
+// Clone copie les deux piles
 func (s *Stacks) Clone() *Stacks {
 	return &Stacks{
 		A: append([]int{}, s.A...),
@@ -22,7 +22,7 @@ func (s *Stacks) Clone() *Stacks {
 	}
 }
 
-// IsSorted dit si a est rangee du plus petit au plus grand et b vide
+// IsSorted dit si a est triee et b vide
 func (s *Stacks) IsSorted() bool {
 	if len(s.B) != 0 {
 		return false

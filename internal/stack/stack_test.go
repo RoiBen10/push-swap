@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// on refait le meme exemple que dans le sujet
+// exemple du sujet
 func TestSubjectExample(t *testing.T) {
 	s := New([]int{2, 1, 3, 6, 8, 5})
 	steps := []struct {
@@ -64,7 +64,7 @@ func TestEachOp(t *testing.T) {
 	}
 }
 
-// sur une pile vide ou avec un seul nombre ca doit pas planter
+// pile vide ou un seul nombre ca doit pas planter
 func TestEmptyStacks(t *testing.T) {
 	for _, op := range Ops {
 		s := New([]int{})
@@ -103,7 +103,7 @@ func TestIsSorted(t *testing.T) {
 	}
 }
 
-// modifier la copie doit pas changer la pile de depart
+// la copie est independante
 func TestClone(t *testing.T) {
 	s := New([]int{1, 2, 3})
 	c := s.Clone()

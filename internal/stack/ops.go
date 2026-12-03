@@ -2,13 +2,13 @@ package stack
 
 import "errors"
 
-// ErrUnknownOp est renvoyee quand une instruction existe pas
+// ErrUnknownOp pour une instruction qui existe pas
 var ErrUnknownOp = errors.New("instruction inconnue")
 
-// Ops contient toutes les instructions du sujet
+// Ops liste les 11 instructions
 var Ops = []string{"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"}
 
-// Apply execute une instruction sur les piles
+// Apply joue une instruction
 func (s *Stacks) Apply(op string) error {
 	switch op {
 	case "sa":
@@ -50,7 +50,7 @@ func swap(p []int) {
 	p[0], p[1] = p[1], p[0]
 }
 
-// push enleve le haut de from et le pose en haut de to
+// push passe le haut de from sur to
 func push(from, to []int) ([]int, []int) {
 	if len(from) == 0 {
 		return from, to
@@ -59,7 +59,7 @@ func push(from, to []int) ([]int, []int) {
 	return from[1:], to
 }
 
-// rotate fait monter tout le monde et le premier part en bas
+// rotate envoie le premier en bas
 func rotate(p []int) {
 	if len(p) < 2 {
 		return
@@ -69,7 +69,7 @@ func rotate(p []int) {
 	p[len(p)-1] = first
 }
 
-// reverseRotate fait descendre tout le monde et le dernier passe en haut
+// reverseRotate remonte le dernier en haut
 func reverseRotate(p []int) {
 	if len(p) < 2 {
 		return

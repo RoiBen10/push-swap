@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// Error ecrit Error sur la sortie erreur et quitte le programme
+// Error affiche Error sur stderr et quitte
 func Error() {
 	fmt.Fprintln(os.Stderr, "Error")
 	os.Exit(1)
@@ -20,7 +20,7 @@ func Instructions(ops []string) {
 	fmt.Println(strings.Join(ops, "\n"))
 }
 
-// Result affiche OK si a est triee sinon KO
+// Result affiche OK ou KO
 func Result(sorted bool) {
 	if sorted {
 		fmt.Println("OK")
