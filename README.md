@@ -24,17 +24,17 @@ go build -o checker ./cmd/checker
 ## Le code
 
 ```
-cmd/             les deux main
-internal/parser  lecture des arguments et des instructions
-internal/stack   les piles et les 11 instructions
-internal/sorter  le tri
-internal/checker verifie le resultat
-internal/display Error OK KO et les instructions
+cmd/push-swap/      le main de push-swap
+cmd/checker/        le main de checker
+pushswap/parse.go   lecture des arguments
+pushswap/stack.go   les piles et les 11 instructions
+pushswap/sort.go    le tri
 ```
 
 ## Le tri
 
-- 7 nombres ou moins on teste tout avec un bfs donc on a le minimum
+- 3 nombres on met le plus grand en bas puis sa si besoin
+- 6 nombres ou moins on pousse les plus petits dans b pour garder 3 nombres dans a puis on ramene tout
 - au dessus on vide a dans b puis on remet a chaque fois le nombre le moins cher a placer
 
-Environ 570 coups pour 100 nombres et 4500 pour 500
+Environ 7 coups pour 5 nombres 575 pour 100 et 4600 pour 500

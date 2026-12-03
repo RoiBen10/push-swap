@@ -1,19 +1,21 @@
 package main
 
 import (
+	"fmt"
 	"os"
 
-	"push-swap/internal/display"
-	"push-swap/internal/parser"
-	"push-swap/internal/sorter"
+	"push-swap/pushswap"
 )
 
 func main() {
-	nums, err := parser.Parse(os.Args[1:])
-	if err != nil {
-		display.Error()
+	nums, ok := pushswap.ParseArgs(os.Args[1:])
+	if !ok {
+		fmt.Fprintln(os.Stderr, "Error")
+		os.Exit(1)
 	}
 
-	// sans argument on affiche rien
-	display.Instructions(sorter.Sort(nums))
+	// sans argument la boucle fait rien
+	for _, op := range pushswap.Sort(nums) {
+		fmt.Println(op)
+	}
 }

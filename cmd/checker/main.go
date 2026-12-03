@@ -1,32 +1,48 @@
 package main
 
 import (
+	"bufio"
+	"fmt"
 	"os"
 
-	"push-swap/internal/checker"
-	"push-swap/internal/display"
-	"push-swap/internal/parser"
+	"push-swap/pushswap"
 )
 
 func main() {
-	nums, err := parser.Parse(os.Args[1:])
-	if err != nil {
-		display.Error()
+	nums, ok := pushswap.ParseArgs(os.Args[1:])
+	if !ok {
+		fail()
 	}
-
-	// rien a verifier
 	if len(nums) == 0 {
 		return
 	}
 
-	ops, err := parser.ReadInstructions(os.Stdin)
-	if err != nil {
-		display.Error()
+	// on lit tout avant de jouer
+	var ops []string
+	scanner := bufio.NewScanner(os.Stdin)
+	for scanner.Scan() {
+		// echo laisse souvent une ligne vide a la fin
+		if scanner.Text() != "" {
+			ops = append(ops, scanner.Text())
+		}
 	}
 
-	sorted, err := checker.Check(nums, ops)
-	if err != nil {
-		display.Error()
+	s := pushswap.NewStacks(nums)
+	for _, op := range ops {
+		if !s.Do(op) {
+			fail()
+		}
 	}
-	display.Result(sorted)
+
+	if s.IsSorted() {
+		fmt.Println("OK")
+	} else {
+		fmt.Println("KO")
+	}
+}
+
+// fail affiche Error et quitte
+func fail() {
+	fmt.Fprintln(os.Stderr, "Error")
+	os.Exit(1)
 }
